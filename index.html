@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Whole Plan · A Lottery Windfall Blueprint</title>
+<meta name="description" content="Enter a jackpot cash option and get a complete, dynamic plan: taxes, one-time setup, an invested engine, and what it pays you forever." />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,600;9..144,0,700;9..144,1,400&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap');
+
+:root{
+  --bg:#13110e; --card:#1a1712; --raised:#201d17;
+  --border:rgba(210,185,140,0.13); --cream:#ede5d4; --muted:#9a8e78;
+  --faint:#5f5847; --gold:#c9a24e; --amber:#e0b96a; --green:#85a060;
+  --red:#b85c45; --blue:#6b8fa4; --purple:#9c7ac9;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--cream);
+  font-family:'Literata',Georgia,serif;
+  padding:clamp(14px,4vw,36px);
+  background-image:radial-gradient(120% 70% at 15% -10%, rgba(201,162,78,0.06), transparent 60%);
+}
+.wrap{max-width:740px;margin:0 auto;}
+.mono{font-family:'DM Mono',monospace;}
+.eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);}
+h1{font-family:'Fraunces',serif;font-weight:700;line-height:.96;margin:0;letter-spacing:-.02em;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:4px;}
+.pad{padding:20px 18px 22px;}
+.divider{flex:1;height:1px;background:var(--border);}
+input[type=range]{width:100%;accent-color:var(--gold);margin-top:10px;}
+button{cursor:pointer;font-family:'DM Mono',monospace;transition:all .15s ease;}
+.flowseg{display:flex;align-items:center;justify-content:center;}
+.flowseg span{font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;
+  padding:0 4px;white-space:nowrap;}
+.hidden{display:none;}
+a{color:var(--gold);}
+::-webkit-scrollbar{height:8px;width:8px;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Masthead -->
+  <div style="border-bottom:2px solid var(--gold);padding-bottom:14px;margin-bottom:18px;">
+    <div class="eyebrow" style="margin-bottom:9px;">A Windfall Blueprint · Enter Your Number</div>
+    <h1 style="font-size:clamp(1.9rem,7vw,3rem);">The Whole Plan</h1>
+    <p style="color:var(--muted);font-size:14px;margin:11px 0 0;max-width:540px;line-height:1.55;">
+      Punch in a jackpot's <em>cash option</em> and the entire plan rebuilds around it — what the
+      tax man takes, what you set up once, and the invested engine that pays you for the rest of your life.
+    </p>
+  </div>
+
+  <!-- Hero control: cash option -->
+  <div class="card pad" style="margin-bottom:16px;">
+    <div class="eyebrow" style="color:var(--gold);margin-bottom:12px;">Your Cash Option</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:baseline;gap:6px;background:var(--raised);
+        border:1px solid var(--border);border-radius:4px;padding:8px 14px;">
+        <span class="mono" style="font-size:1.6rem;color:var(--gold);">$</span>
+        <input id="cashInput" type="number" min="0.1" step="1" value="200"
+          class="mono"
+          style="width:140px;background:transparent;border:none;outline:none;color:var(--cream);
+          font-size:1.6rem;font-family:'DM Mono',monospace;font-weight:500;" />
+        <span class="mono" style="font-size:1rem;color:var(--muted);">million</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="presets"></div>
+    </div>
+    <p style="color:var(--faint);font-size:12px;margin:12px 0 0;font-style:italic;line-height:1.5;">
+      The cash option is the lump sum — always far below the headline jackpot (which is the annuity total).
+      Use the cash number; nobody plans around the annuity.
+    </p>
+  </div>
+
+  <!-- Tabs -->
+  <div style="display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;" id="tabs"></div>
+
+  <!-- OVERVIEW -->
+  <div id="tab-overview">
+
+    <!-- Signature flow -->
+    <section class="card pad">
+      <div class="eyebrow" style="color:var(--gold);margin-bottom:16px;">Where The Money Goes — Top To Bottom</div>
+
+      <div class="mono" style="font-size:11px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;">
+        <span>Cash option</span><span id="f-cash" style="color:var(--cream);"></span>
+      </div>
+      <div id="flow1" style="display:flex;width:100%;height:30px;border-radius:3px;overflow:hidden;gap:2px;"></div>
+
+      <div style="text-align:center;color:var(--faint);font-size:16px;margin:6px 0;">&#8595;</div>
+
+      <div class="mono" style="font-size:11px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;">
+        <span>Net free capital</span><span id="f-net" style="color:var(--cream);"></span>
+      </div>
+      <div id="flow2" style="display:flex;width:100%;height:30px;border-radius:3px;overflow:hidden;gap:2px;"></div>
+
+      <div class="mono" style="text-align:center;color:var(--faint);font-size:11px;margin:6px 0;" id="f-drawnote"></div>
+
+      <div class="mono" style="font-size:11px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;">
+        <span>Annual income</span><span id="f-income" style="color:var(--cream);"></span>
+      </div>
+      <div id="flow3" style="display:flex;width:100%;height:30px;border-radius:3px;overflow:hidden;gap:2px;"></div>
+
+      <p style="color:var(--faint);font-size:12px;line-height:1.55;margin-top:16px;font-style:italic;" id="f-caption"></p>
+    </section>
+
+    <!-- Controls -->
+    <section class="card pad" style="margin-top:16px;">
+      <div class="eyebrow" style="color:var(--gold);margin-bottom:4px;">Tune Your Plan</div>
+
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;">
+        <span style="color:var(--muted);font-size:13px;">State tax on winnings</span>
+        <span class="mono" id="stateVal" style="font-size:18px;font-weight:600;color:var(--gold);"></span>
+      </div>
+      <input id="stateInput" type="range" min="0" max="11" step="0.5" value="0" />
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);">
+        <span>0% · CA, TX, FL, WA</span><span>~11% · NY, NJ</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;">
+        <span style="color:var(--muted);font-size:13px;">Spend up front (one-time setup)</span>
+        <span class="mono" id="setupVal" style="font-size:18px;font-weight:600;color:var(--gold);"></span>
+      </div>
+      <input id="setupInput" type="range" min="5" max="35" step="1" value="15" />
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);">
+        <span>5% · invest almost all</span><span>35% · live large now</span>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;">
+        <span style="color:var(--muted);font-size:13px;">Annual draw from the engine</span>
+        <span class="mono" id="drawVal" style="font-size:18px;font-weight:600;color:var(--gold);"></span>
+      </div>
+      <input id="drawInput" type="range" min="3" max="4.5" step="0.1" value="3.5" />
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);">
+        <span>3.0% · very safe</span><span>4.5% · spicier</span>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;" id="drawStats"></div>
+
+      <div style="margin-top:18px;">
+        <div style="height:9px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden;">
+          <div id="coverBar" style="height:100%;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .25s;"></div>
+        </div>
+        <div style="color:var(--faint);font-size:12px;margin-top:8px;font-style:italic;" id="coverText"></div>
+      </div>
+    </section>
+
+    <!-- Engine allocation -->
+    <section class="card pad" style="margin-top:16px;">
+      <div class="eyebrow" style="color:var(--gold);margin-bottom:12px;" id="engineLabel"></div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <div style="flex:1 1 180px;min-width:170px;display:flex;justify-content:center;">
+          <div id="donut"></div>
+        </div>
+        <div style="flex:1 1 220px;min-width:200px;" id="allocLegend"></div>
+      </div>
+    </section>
+
+    <!-- Tax trap -->
+    <section class="card pad" style="margin-top:16px;border:1px solid rgba(184,92,69,.3);">
+      <div class="eyebrow" style="color:var(--red);margin-bottom:14px;">The Tax Trap — Don't Miss This</div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;" id="taxStats"></div>
+      <p style="color:var(--muted);font-size:13px;line-height:1.6;margin-top:16px;" id="taxNote"></p>
+    </section>
+  </div>
+
+  <!-- DAY ONE -->
+  <div id="tab-dayone" class="hidden">
+    <p style="color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.55;" id="dayIntro"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;" id="dayChips"></div>
+    <div id="dayDetail"></div>
+  </div>
+
+  <!-- ANNUAL -->
+  <div id="tab-annual" class="hidden">
+    <p style="color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.55;" id="annIntro"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;" id="annChips"></div>
+    <div id="annDetail"></div>
+  </div>
+
+  <!-- Footer bar -->
+  <div style="margin-top:16px;padding:14px 18px;background:var(--raised);border:1px solid var(--border);
+    border-radius:4px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;"
+    id="footerBar"></div>
+
+  <p style="color:var(--faint);font-size:11.5px;line-height:1.6;margin-top:14px;font-style:italic;
+    border-top:1px solid var(--border);padding-top:14px;">
+    Illustrative only — not financial, legal, or tax advice. Assumes a 37% top federal rate and 24%
+    federal withholding at claim; your real numbers depend on your state, filing, and the team of
+    advisors you should hire before any money moves.
+  </p>
+</div>
+
+<script>
+// ── constants ───────────────────────────────────────────────────────
+var FED = 0.37, WITHHOLD = 0.24;
+var REF_ENGINE = 103.6e6, REF_SETUP = 18e6;
+var LIFE_RATE = 2.005e6 / REF_ENGINE;   // lifestyle as a share of engine
+
+var ALLOC = [
+  {name:"US equity index", pct:40, color:"#c9a24e"},
+  {name:"International equity index", pct:15, color:"#b9823f"},
+  {name:"Bonds / munis / Treasuries", pct:25, color:"#6f7e57"},
+  {name:"Real estate / REIT", pct:10, color:"#8a6a4a"},
+  {name:"Cash & T-bills", pct:5, color:"#5d6b6f"},
+  {name:"High-risk sleeve (angel / startups / crypto)", pct:5, color:"#9c4f3f"},
+];
+
+// day-one categories — ref dollars sum to REF_SETUP ($18M)
+var DAY = [
+  {id:"home1", label:"Primary Home", ref:4.0e6, accent:"#e0b96a",
+   tag:"A home you love, bought in cash, owned outright on day one.",
+   items:[["Right-sized home in the area you want",null],["Bought outright — no mortgage, ever",null],
+     ["The features that actually matter to you",null],["Room to grow into, not out of",null]],
+   flavor:["Paying cash removes the single biggest monthly expense most people carry. No mortgage means this number is lifestyle, not debt.",
+     "Resist buying at the very top of what you can afford — the carrying costs of a too-big house quietly eat windfalls."]},
+  {id:"home2", label:"Second Home", ref:2.5e6, accent:"#6b8fa4",
+   tag:"A place somewhere you love to be. A base, not a burden.",
+   items:[["A home in a city or region you return to",null],["Walkable, lock-and-leave, low maintenance",null],
+     ["Somewhere you'd go anyway, now yours",null]],
+   flavor:["A second home turns recurring trips into going home. Choose somewhere you already gravitate toward, not a status address.",
+     "Keep it modest enough to leave empty for months without stress — that's the whole point of a base."]},
+  {id:"reno", label:"Renovate & Furnish", ref:1.0e6, accent:"#c9a24e",
+   tag:"Both homes go from purchases to places you actually want to live.",
+   items:[["Design + project management",0.16],["Kitchen / bath upgrades",0.18],
+     ["Furniture, lighting, window treatments",0.26],["A/V, smart home, networking",0.12],
+     ["Art and finishing touches",0.13],["Contingency / overruns",0.15]],
+   flavor:["A good designer means you don't spend two years in a home that never quite comes together because decisions kept getting deferred.",
+     "Budget a real contingency — renovations always surprise you, and the only difference now is the surprise doesn't ruin your year."]},
+  {id:"cars", label:"Vehicles", ref:0.3e6, accent:"#85a060",
+   tag:"A practical daily driver and, if you want, one dream car. No payments.",
+   items:[["A reliable, comfortable daily driver",0.42],["Optional fun / weekend car",0.42],
+     ["Registration, tax, insurance setup",0.08],["Garage equipment, chargers",0.08]],
+   flavor:["Owning outright changes how it feels to drive. No lease, no loan, no monthly line item.",
+     "The dream car is optional. A lot of newly wealthy people are happiest in something sensible and quietly nice."]},
+  {id:"debt", label:"Clear All Debt", ref:0.3e6, accent:"#85a060",
+   tag:"Every balance zeroed. You owe nothing to anyone.",
+   items:[["Student loans",null],["Credit cards",null],["Car loans / personal loans",null],
+     ["Anything else outstanding",null]],
+   flavor:["The relief here is psychological as much as financial — not owing anyone anything changes how you wake up.",
+     "Then freeze your credit, set up fraud monitoring, and stop thinking about it."]},
+  {id:"gifts", label:"Family & Loved Ones", ref:3.0e6, accent:"#9c7ac9",
+   tag:"A deliberate, one-time distribution. Generous, clear, and final.",
+   items:[["Parents — pay off mortgage / equivalent",0.17],["Siblings — meaningful lump sums",0.17],
+     ["Partner / spouse",0.17],["Close friends",0.13],["Extended family",0.10],
+     ["Unanticipated-request buffer",0.10],["Held pending advice",0.14],["Gift-tax / reporting",0.02]],
+   flavor:["The framing matters as much as the amount: 'here's something meaningful and final, and future money questions go through my advisor.' Without it, the first gift becomes an opening bid.",
+     "The annual gift-tax exclusion is modest; anything above it touches your lifetime exemption. Let your CPA and estate attorney structure this — don't improvise it."]},
+  {id:"projects", label:"Passion / Venture Fund", ref:1.5e6, accent:"#9c7ac9",
+   tag:"Ring-fenced capital — its own entity — for the thing you've always wanted to build.",
+   items:[["A real operating runway for your main project",0.47],["Secondary projects / experiments",0.20],
+     ["Future-ideas buffer",0.20],["Legal / accounting setup",0.04],["Tools, hardware, infrastructure",0.09]],
+   flavor:["Held in a separate LLC, this becomes real operating capital — enough to hire, commit, and ship — without ever touching the engine.",
+     "The separation is the protection: if the venture runs dry, the entity runs dry. Your wealth and homes are never adjacent to the risk."]},
+  {id:"buffer", label:"Cash Buffer", ref:5.4e6, accent:"#9a8e78",
+   tag:"Years of full lifestyle, liquid, untouched by markets.",
+   items:[["T-bill ladder — 3 / 6 / 12-month tranches",0.65],["High-yield savings / money market",0.28],
+     ["Checking — a few months operating cash",0.07]],
+   flavor:["If markets drop 40% the year after you win, you live off this instead of selling investments at a loss. That's its entire job.",
+     "Most windfall disasters involve spending money that wasn't really yours yet. This buffer is the structural guarantee you never have to."]},
+];
+
+// annual categories — ref dollars sum to ~2.005M (lifestyle at reference engine)
+var ANN = [
+  {id:"housing", label:"Housing", ref:155000, accent:"#e0b96a",
+   tag:"Carrying costs on your paid-off homes. All overhead, zero debt.",
+   items:[["Property taxes",0.27],["Utilities",0.12],["Maintenance & services",0.18],
+     ["Insurance",0.09],["HOA / common charges",0.20],["Repairs & upgrades buffer",0.14]],
+   flavor:["No mortgage means every dollar here is upkeep, not debt service. The repairs buffer is what separates you from a stressed homeowner."]},
+  {id:"travel", label:"Travel", ref:280000, accent:"#6b8fa4",
+   tag:"Go where you want, in comfort, without talking yourself out of it.",
+   items:[["Several trips a year",0.30],["One long international trip",0.13],
+     ["Business-class upgrades",0.10],["Hotels",0.20],["Food & experiences abroad",0.14],
+     ["Spontaneous-travel buffer",0.13]],
+   flavor:["The real luxury isn't first class — it's saying 'we should go' and just going, with no spreadsheet and no second-guessing."]},
+  {id:"dining", label:"Dining", ref:100000, accent:"#c9a24e",
+   tag:"Eat well every day without checking whether you can afford it.",
+   items:[["Groceries — the good ones",0.18],["Regular dinners out",0.36],
+     ["Special-occasion meals",0.14],["Coffee, bars, casual lunches",0.20],["Entertaining at home",0.12]],
+   flavor:["At this level the nice grocery store is just the grocery store, and a good dinner out is a Tuesday, not an event."]},
+  {id:"health", label:"Health", ref:50000, accent:"#85a060",
+   tag:"Healthcare where you're actually taken care of.",
+   items:[["Premium insurance",0.28],["Concierge primary care",0.08],["Dental & vision",0.11],
+     ["Therapy / mental health",0.24],["Fitness — gym + trainer",0.19],["Specialists & Rx",0.10]],
+   flavor:["Concierge primary care gets you a doctor who knows you and answers texts — cheaper than people expect.",
+     "Budget for therapy. A sudden windfall destabilizes most people who get one; a professional to process it with is smart, not soft."]},
+  {id:"hobbies", label:"Hobbies & Projects", ref:140000, accent:"#9c7ac9",
+   tag:"The things you do for love get real funding and real time.",
+   items:[["Your main creative or technical project",0.39],["Equipment & gear",0.19],
+     ["Classes, tools, subscriptions",0.16],["Collecting / art",0.13],["Events, shows, memberships",0.13]],
+   flavor:["This is the line that changes your day-to-day most: whatever you've squeezed into off-hours can now be the actual point of your days."]},
+  {id:"giving", label:"Giving", ref:400000, accent:"#85a060",
+   tag:"Enough to actually move the needle on what you care about.",
+   items:[["Causes you care about most",0.40],["Local community",0.20],
+     ["Education / scholarships",0.15],["Direct giving to people in need",0.10],
+     ["Flexible / opportunistic",0.15]],
+   flavor:["A donor-advised fund lets you give strategically — deduct in a high-income year, distribute on your own timeline.",
+     "Sustained annual giving at this level can endow something permanent: a scholarship, a space, an institution that outlasts you."]},
+  {id:"team", label:"Professional Team", ref:160000, accent:"#9a8e78",
+   tag:"The people who keep the whole thing working.",
+   items:[["Fiduciary advisor (flat fee)",0.38],["CPA",0.19],["Estate & trust attorney",0.16],
+     ["Bookkeeper / personal CFO",0.15],["Insurance broker",0.05],["Misc legal",0.07]],
+   flavor:["Pay a flat fee, never a percentage of assets. A 1% fee on a large portfolio runs into the hundreds of thousands a year — for the same work.",
+     "These are fiduciaries you can fire. Interview several; never use whoever the lottery or a bank hands you."]},
+  {id:"disc", label:"Discretionary", ref:250000, accent:"#e0b96a",
+   tag:"Money that exists specifically to say yes.",
+   items:[["Clothing that lasts",0.10],["Gifts for people you love",0.12],
+     ["Concerts, events — good seats",0.08],["Home furnishings & objects",0.14],
+     ["Personal care",0.03],["Spontaneous purchases",0.20],["Overflow buffer",0.33]],
+   flavor:["The overflow buffer's job is simple: the answer to most small wants becomes just yes — not 'let me check,' not 'maybe next month.'"]},
+  {id:"tax", label:"Income Tax", ref:470000, accent:"#b85c45",
+   tag:"Tax on the engine's draw, set aside before you spend a dime.",
+   items:[["Federal + state on investment income (blended)",1.0]],
+   flavor:["Most of the draw is dividends and long-term gains, taxed below your top rate. Your CPA handles quarterly estimates so April is never a surprise."]},
+];
+
+// ── formatters ──────────────────────────────────────────────────────
+function fmt(n){
+  n = Math.round(n); var a = Math.abs(n);
+  if(a >= 1e9) return '$'+(n/1e9).toFixed(2)+'B';
+  if(a >= 1e6) return '$'+(n/1e6).toFixed(a>=1e7?1:2)+'M';
+  if(a >= 1e3) return '$'+Math.round(n/1e3)+'k';
+  return '$'+n;
+}
+function pct(n){ return (Math.round(n*10)/10)+'%'; }
+
+// ── state ───────────────────────────────────────────────────────────
+var S = { cashM:200, state:0, setup:15, draw:3.5, tab:'overview', dayCat:'home1', annCat:'housing' };
+
+function compute(){
+  var cash = S.cashM * 1e6;
+  var trueTax = cash * (FED + S.state/100);
+  var net = cash - trueTax;
+  var setup = net * (S.setup/100);
+  var engine = net - setup;
+  var income = engine * (S.draw/100);
+  var lifestyle = engine * LIFE_RATE;
+  var surplus = income - lifestyle;
+  var withheld = cash * WITHHOLD;
+  return {
+    cash:cash, trueTax:trueTax, net:net, setup:setup, engine:engine,
+    income:income, lifestyle:lifestyle, surplus:surplus,
+    withheld:withheld, wire:cash-withheld, quarantine:trueTax-withheld,
+    coverage: income>0 ? Math.min(100, lifestyle/income*100) : 0,
+    dayScale: setup / REF_SETUP, annScale: engine / REF_ENGINE
+  };
+}
+
+// ── donut (static shape) ────────────────────────────────────────────
+function buildDonut(){
+  var cx=95,cy=95,rO=85,rI=50, ang=-90, parts='';
+  ALLOC.forEach(function(s){
+    var a0=ang, a1=ang+s.pct*3.6; ang=a1;
+    var g=2; // gap deg
+    parts += arc(cx,cy,rO,rI,a0+g/2,a1-g/2,s.color);
+  });
+  return '<svg width="190" height="190" viewBox="0 0 190 190">'+parts+'</svg>';
+}
+function arc(cx,cy,rO,rI,a0,a1,color){
+  function pt(r,a){var rad=a*Math.PI/180;return [cx+r*Math.cos(rad),cy+r*Math.sin(rad)];}
+  var large = (a1-a0)>180?1:0;
+  var o0=pt(rO,a0),o1=pt(rO,a1),i1=pt(rI,a1),i0=pt(rI,a0);
+  var d='M'+o0[0]+' '+o0[1]+'A'+rO+' '+rO+' 0 '+large+' 1 '+o1[0]+' '+o1[1]+
+        'L'+i1[0]+' '+i1[1]+'A'+rI+' '+rI+' 0 '+large+' 0 '+i0[0]+' '+i0[1]+'Z';
+  return '<path d="'+d+'" fill="'+color+'"/>';
+}
+
+// ── flow bar builder ────────────────────────────────────────────────
+function flowBar(el, segs, scale){
+  el.innerHTML = segs.map(function(s){
+    var w=(s.amt/scale)*100;
+    var showLbl = w>16;
+    return '<div class="flowseg" style="width:'+w+'%;background:'+s.color+';opacity:'+(s.faded?0.4:1)+';">'+
+      (showLbl?'<span style="color:'+(s.dark?'#13110e':'#ede5d4')+';">'+s.label+'</span>':'')+'</div>';
+  }).join('');
+}
+
+// ── detail card ─────────────────────────────────────────────────────
+function detailHTML(cat, total){
+  var rows = cat.items.map(function(it,i){
+    var label=it[0], frac=it[1];
+    var val = frac==null ? null : Math.round(frac*total);
+    var last = i===cat.items.length-1;
+    return '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;'+
+      'padding:9px 0;'+(last?'':'border-bottom:1px solid var(--border);')+'">'+
+      '<span style="color:var(--cream);font-size:13.5px;line-height:1.4;">'+label+'</span>'+
+      '<span class="mono" style="font-size:13px;color:'+(val==null?'var(--faint)':cat.accent)+';flex-shrink:0;'+
+        (val==null?'font-style:italic;':'')+'">'+(val==null?'included':fmt(val))+'</span></div>';
+  }).join('');
+  var flav = cat.flavor.map(function(f,i){
+    return '<p style="margin:0;color:var(--muted);font-size:13px;line-height:1.6;padding-left:13px;'+
+      'border-left:2px solid '+(i===0?cat.accent:'var(--border)')+';">'+f+'</p>';
+  }).join('');
+  return '<div class="card" style="overflow:hidden;">'+
+    '<div style="padding:20px 20px 16px;border-bottom:1px solid var(--border);background:var(--raised);">'+
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">'+
+        '<div class="eyebrow" style="color:'+cat.accent+';">'+cat.label+'</div>'+
+        '<div class="mono" style="font-size:1.2rem;font-weight:500;color:'+cat.accent+';line-height:1;">'+fmt(total)+'</div>'+
+      '</div>'+
+      '<div style="font-family:\'Fraunces\',serif;font-size:1.1rem;font-weight:600;line-height:1.3;margin-top:8px;color:var(--cream);">'+cat.tag+'</div>'+
+    '</div>'+
+    '<div style="padding:4px 20px 8px;">'+rows+'</div>'+
+    '<div style="padding:16px 20px 20px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:11px;">'+flav+'</div>'+
+  '</div>';
+}
+
+// ── render ──────────────────────────────────────────────────────────
+function statBlock(label,val,col,sub){
+  return '<div style="flex:1 1 130px;">'+
+    '<div class="eyebrow">'+label+'</div>'+
+    '<div class="mono" style="font-size:clamp(1.2rem,4.5vw,1.7rem);font-weight:600;color:'+col+';margin-top:5px;line-height:1;">'+val+'</div>'+
+    '<div style="color:var(--faint);font-size:11.5px;margin-top:3px;font-style:italic;">'+sub+'</div></div>';
+}
+
+function render(){
+  var d = compute();
+
+  // flow
+  document.getElementById('f-cash').textContent = fmt(d.cash);
+  document.getElementById('f-net').textContent = fmt(d.net);
+  document.getElementById('f-income').textContent = fmt(d.income)+'/yr';
+  document.getElementById('f-drawnote').innerHTML = '&#8595; &times; '+S.draw.toFixed(1)+'% draw';
+  flowBar(document.getElementById('flow1'), [
+    {amt:d.trueTax, color:'var(--red)', label:'&minus;'+fmt(d.trueTax)+' tax', faded:true},
+    {amt:d.net, color:'var(--gold)', label:fmt(d.net)+' net', dark:true},
+  ], d.cash);
+  flowBar(document.getElementById('flow2'), [
+    {amt:d.setup, color:'var(--amber)', label:fmt(d.setup)+' setup', dark:true},
+    {amt:d.engine, color:'var(--green)', label:fmt(d.engine)+' engine', dark:true},
+  ], d.net);
+  flowBar(document.getElementById('flow3'), [
+    {amt:d.lifestyle, color:'var(--blue)', label:fmt(d.lifestyle)+' life', dark:true},
+    {amt:Math.max(d.surplus,0), color:'var(--green)', label:fmt(d.surplus)+' saved', dark:true},
+  ], d.income);
+  document.getElementById('f-caption').textContent =
+    'The engine is never spent. You live on a slice of what it earns and reinvest the rest — so the '+
+    fmt(d.engine)+' keeps growing even while it pays for everything below.';
+
+  // control labels
+  document.getElementById('stateVal').textContent = pct(S.state);
+  document.getElementById('setupVal').textContent = pct(S.setup);
+  document.getElementById('drawVal').textContent = S.draw.toFixed(1)+'%';
+
+  // draw stats
+  document.getElementById('drawStats').innerHTML =
+    statBlock('Annual draw', fmt(d.income), 'var(--cream)', 'from the engine, forever') +
+    statBlock('Lifestyle cost', fmt(d.lifestyle), 'var(--blue)', 'everything, every year') +
+    statBlock('Reinvested', '+'+fmt(d.surplus), d.surplus>=0?'var(--green)':'var(--red)', d.surplus>=0?'principal grows':'touching principal');
+  document.getElementById('coverBar').style.width = d.coverage+'%';
+  document.getElementById('coverText').textContent =
+    'Your whole life uses '+Math.round(d.coverage)+'% of what the engine earns. The rest compounds.';
+
+  // engine
+  document.getElementById('engineLabel').textContent = 'The Engine — '+fmt(d.engine)+' Invested';
+  document.getElementById('allocLegend').innerHTML = ALLOC.map(function(s){
+    return '<div style="display:flex;align-items:center;gap:9px;padding:4px 0;">'+
+      '<span style="width:10px;height:10px;border-radius:2px;background:'+s.color+';flex-shrink:0;"></span>'+
+      '<span style="flex:1;font-size:13px;color:var(--cream);">'+s.name+'</span>'+
+      '<span class="mono" style="font-size:12.5px;color:var(--muted);">'+fmt(d.engine*s.pct/100)+'</span></div>';
+  }).join('');
+
+  // tax
+  document.getElementById('taxStats').innerHTML =
+    statBlock('Wires in at claim', fmt(d.wire), 'var(--cream)', '24% withheld up front') +
+    statBlock('True tax bill', fmt(d.trueTax), 'var(--red)', '37% fed + '+pct(S.state)+' state') +
+    statBlock('Quarantine this', fmt(d.quarantine), 'var(--red)', 'still owed by April');
+  document.getElementById('taxNote').textContent =
+    "You'll see "+fmt(d.wire)+" land and it'll feel like yours. About "+fmt(d.quarantine)+
+    " of it belongs to the tax man — park it in T-bills the day it arrives. This is the single most common way windfalls get wrecked.";
+
+  // intros
+  document.getElementById('dayIntro').textContent =
+    'These happen once, out of '+fmt(d.net)+' net. The other '+fmt(d.engine)+' becomes the engine. Tap any category.';
+  document.getElementById('annIntro').textContent =
+    'Recurring life, '+fmt(d.lifestyle)+'/yr, paid entirely from the engine\u2019s '+fmt(d.income)+' draw. Tap any category.';
+
+  // detail cards
+  var dayCat = DAY.find(function(c){return c.id===S.dayCat;});
+  document.getElementById('dayDetail').innerHTML = detailHTML(dayCat, dayCat.ref*d.dayScale);
+  var annCat = ANN.find(function(c){return c.id===S.annCat;});
+  document.getElementById('annDetail').innerHTML = detailHTML(annCat, annCat.ref*d.annScale);
+
+  // footer
+  document.getElementById('footerBar').innerHTML =
+    [['Net',fmt(d.net),'var(--cream)'],['Engine',fmt(d.engine),'var(--green)'],
+     ['Draw @ '+S.draw.toFixed(1)+'%',fmt(d.income),'var(--gold)'],['Reinvested/yr','+'+fmt(d.surplus),'var(--green)']]
+    .map(function(x){return '<div><div class="eyebrow" style="font-size:9.5px;">'+x[0]+'</div>'+
+      '<div class="mono" style="font-size:1.15rem;font-weight:500;color:'+x[2]+';margin-top:2px;">'+x[1]+'</div></div>';}).join('');
+}
+
+// ── chips & tabs ────────────────────────────────────────────────────
+function chip(c, active){
+  return '<button data-id="'+c.id+'" style="background:'+(active?c.accent:'transparent')+';'+
+    'color:'+(active?'#13110e':'var(--muted)')+';border:1px solid '+(active?c.accent:'rgba(210,185,140,0.18)')+';'+
+    'border-radius:3px;padding:5px 11px;font-size:11px;letter-spacing:.04em;white-space:nowrap;">'+c.label+'</button>';
+}
+function renderChips(){
+  document.getElementById('dayChips').innerHTML = DAY.map(function(c){return chip(c,c.id===S.dayCat);}).join('');
+  document.getElementById('annChips').innerHTML = ANN.map(function(c){return chip(c,c.id===S.annCat);}).join('');
+}
+var TABS=[['overview','Overview'],['dayone','Day One'],['annual','Annual Life']];
+function renderTabs(){
+  document.getElementById('tabs').innerHTML = TABS.map(function(t){
+    var active=S.tab===t[0];
+    return '<button data-tab="'+t[0]+'" style="flex:1 1 auto;background:'+(active?'var(--raised)':'transparent')+';'+
+      'color:'+(active?'var(--cream)':'var(--faint)')+';border:1px solid '+(active?'var(--gold)':'var(--border)')+';'+
+      'border-radius:3px;padding:9px 14px;font-size:12px;letter-spacing:.05em;">'+t[1]+'</button>';
+  }).join('');
+  ['overview','dayone','annual'].forEach(function(id){
+    document.getElementById('tab-'+id).classList.toggle('hidden', S.tab!==id);
+  });
+}
+
+// presets
+var PRESETS=[50,100,200,350,500];
+document.getElementById('presets').innerHTML = PRESETS.map(function(p){
+  return '<button data-preset="'+p+'" style="background:transparent;color:var(--muted);'+
+    'border:1px solid rgba(210,185,140,0.18);border-radius:3px;padding:6px 10px;font-size:11px;">$'+p+'M</button>';
+}).join('');
+
+// ── events ──────────────────────────────────────────────────────────
+document.getElementById('cashInput').addEventListener('input', function(e){
+  var v=parseFloat(e.target.value); S.cashM = isNaN(v)||v<=0 ? 0 : v; render();
+});
+document.getElementById('presets').addEventListener('click', function(e){
+  var p=e.target.getAttribute('data-preset'); if(!p)return;
+  S.cashM=parseFloat(p); document.getElementById('cashInput').value=p; render();
+});
+document.getElementById('stateInput').addEventListener('input', function(e){ S.state=parseFloat(e.target.value); render(); });
+document.getElementById('setupInput').addEventListener('input', function(e){ S.setup=parseFloat(e.target.value); render(); });
+document.getElementById('drawInput').addEventListener('input', function(e){ S.draw=parseFloat(e.target.value); render(); });
+document.getElementById('tabs').addEventListener('click', function(e){
+  var t=e.target.getAttribute('data-tab'); if(!t)return; S.tab=t; renderTabs();
+});
+document.getElementById('dayChips').addEventListener('click', function(e){
+  var id=e.target.getAttribute('data-id'); if(!id)return; S.dayCat=id; renderChips(); render();
+});
+document.getElementById('annChips').addEventListener('click', function(e){
+  var id=e.target.getAttribute('data-id'); if(!id)return; S.annCat=id; renderChips(); render();
+});
+
+// ── init ────────────────────────────────────────────────────────────
+document.getElementById('donut').innerHTML = buildDonut();
+renderTabs(); renderChips(); render();
+</script>
+</body>
+</html>
